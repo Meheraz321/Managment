@@ -1,0 +1,2602 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anchor University — Campus Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #16233F;
+      --ink-2: #223159;
+      --ink-3: #2E4272;
+      --paper: #EEF1F6;
+      --card: #FFFFFF;
+      --gold: #B8862E;
+      --gold-light: #E8D8B0;
+      --gold-pale: #F6EEDD;
+      --text: #1A2233;
+      --muted: #64748B;
+      --line: #DDE3ED;
+      --success: #2F7D5E;
+      --success-bg: #E4F2EC;
+      --danger: #B4453A;
+      --danger-bg: #FBE8E6;
+      --warn: #9A6B12;
+      --warn-bg: #FBF0DA;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--paper);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    .display {
+      font-family: 'Fraunces', serif;
+    }
+
+    .mono {
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    ::selection {
+      background: var(--gold-light);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* ---------- LOGIN / REGISTER SCREEN ---------- */
+    #authScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(184, 134, 46, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(46, 66, 114, 0.25), transparent 45%),
+        var(--ink);
+    }
+
+    .auth-wrap {
+      width: 100%;
+      max-width: 940px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--card);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+    }
+
+    .auth-brand {
+      background: linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 55%, var(--ink-3) 100%);
+      color: #fff;
+      padding: 44px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-brand::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      bottom: -60px;
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgba(232, 216, 176, 0.25);
+      border-radius: 50%;
+    }
+
+    .auth-brand::before {
+      content: "";
+      position: absolute;
+      right: -10px;
+      bottom: -10px;
+      width: 140px;
+      height: 140px;
+      border: 1px solid rgba(232, 216, 176, 0.2);
+      border-radius: 50%;
+    }
+
+    .crest {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 20px;
+      color: var(--gold-light);
+    }
+
+    .auth-brand h1 {
+      font-size: 28px;
+      line-height: 1.25;
+      margin-top: 20px;
+      font-weight: 600;
+    }
+
+    .auth-brand .est {
+      margin-top: 10px;
+      color: var(--gold-light);
+      letter-spacing: 2px;
+      font-size: 11px;
+      text-transform: uppercase;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .auth-brand p.tag {
+      margin-top: 16px;
+      color: #C4CCDD;
+      font-size: 13.5px;
+      line-height: 1.6;
+      max-width: 30ch;
+    }
+
+    .ledger-lines div {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      color: #9AA6C0;
+      border-top: 1px dashed rgba(255, 255, 255, 0.15);
+      padding: 8px 0;
+    }
+
+    .ledger-lines div:last-child {
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+    }
+
+    .auth-form-side {
+      padding: 40px 38px;
+      display: flex;
+      flex-direction: column;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .role-tabs {
+      display: flex;
+      gap: 5px;
+      background: var(--paper);
+      padding: 5px;
+      border-radius: 12px;
+    }
+
+    .role-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 12.5px;
+      color: var(--muted);
+      transition: all .18s ease;
+    }
+
+    .role-tab.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 4px 14px rgba(22, 35, 63, 0.12);
+    }
+
+    .id-card {
+      margin-top: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: linear-gradient(135deg, var(--gold-pale), #fff 60%);
+    }
+
+    .id-card .id-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .id-card h3 {
+      font-size: 18px;
+      margin-top: 6px;
+      color: var(--ink);
+    }
+
+    .id-card .id-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      font-size: 13.5px;
+      font-family: 'IBM Plex Mono', monospace;
+      background: #FBFCFE;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--ink-3);
+    }
+
+    .hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: -8px;
+      margin-bottom: 10px;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--ink-2);
+    }
+
+    .login-error {
+      display: none;
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 12.5px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .demo-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+
+    .switch-link {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    .switch-link button {
+      background: none;
+      border: none;
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: underline;
+      font-size: 12.5px;
+      padding: 0;
+    }
+
+    .reg-toggle {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .reg-toggle button {
+      flex: 1;
+      padding: 9px;
+      border-radius: 9px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .reg-toggle button.active {
+      border-color: var(--ink);
+      color: var(--ink);
+      background: var(--gold-pale);
+    }
+
+    .grid2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 12px;
+    }
+
+    /* ---------- APP SHELL ---------- */
+    #appScreen {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 252px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      padding: 26px 0 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .side-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 22px 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 14px;
+    }
+
+    .side-brand .crest {
+      width: 38px;
+      height: 38px;
+      font-size: 15px;
+    }
+
+    .side-brand .name {
+      font-family: 'Fraunces', serif;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .side-brand .role {
+      font-size: 10.5px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .nav-index {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #8B96B5;
+      padding: 14px 22px 8px;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    nav.side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 0 12px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      color: #C4CCDD;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      transition: all .15s;
+    }
+
+    .nav-item .num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: #7C88AC;
+      width: 18px;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+    }
+
+    .nav-item.active {
+      background: rgba(232, 216, 176, 0.14);
+      color: #fff;
+    }
+
+    .nav-item.active .num {
+      color: var(--gold-light);
+    }
+
+    .nav-item.logout {
+      margin-top: auto;
+      color: #E8A79E;
+    }
+
+    .nav-item.logout:hover {
+      background: rgba(180, 69, 58, 0.15);
+      color: #ffb2a8;
+    }
+
+    .side-spacer {
+      flex: 1;
+    }
+
+    main.content {
+      padding: 30px 38px 90px;
+      max-width: 1180px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .topbar .greet-eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .topbar h2 {
+      font-size: 25px;
+      margin-top: 4px;
+    }
+
+    .topbar .today {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .chip {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid-2 {
+      grid-template-columns: 2fr 1fr;
+    }
+
+    .grid-6 {
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    @media(max-width:980px) {
+
+      .grid-4,
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-6 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media(max-width:640px) {
+
+      .grid-4,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-6 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .stat-card .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-card .value {
+      font-family: 'Fraunces', serif;
+      font-size: 30px;
+      margin-top: 8px;
+      color: var(--ink);
+    }
+
+    .stat-card .sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .stat-card {
+      border-left: 3px solid var(--gold);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-title h3 {
+      font-size: 18px;
+    }
+
+    .section-title .see-all {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-bottom: 1.5px solid var(--line);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 12px;
+      border-bottom: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .badge.present {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .badge.absent {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .badge.late {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .badge.pending {
+      background: var(--gold-pale);
+      color: var(--gold);
+    }
+
+    .badge.graded {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .progress-track {
+      background: var(--paper);
+      border-radius: 999px;
+      height: 8px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--success);
+    }
+
+    .progress-fill.low {
+      background: var(--danger);
+    }
+
+    .progress-fill.mid {
+      background: var(--warn);
+    }
+
+    .register-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .register-cell {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: 'IBM Plex Mono', monospace;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: #FBFCFE;
+    }
+
+    .register-cell.p {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: transparent;
+    }
+
+    .register-cell.a {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: transparent;
+    }
+
+    .notice-item {
+      border-left: 3px solid var(--gold);
+      padding: 12px 16px;
+      background: var(--gold-pale);
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 10px;
+    }
+
+    .notice-item h4 {
+      font-size: 14.5px;
+      margin-bottom: 4px;
+    }
+
+    .notice-item p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .notice-item .meta {
+      font-size: 11px;
+      color: var(--gold);
+      font-family: 'IBM Plex Mono', monospace;
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .routine-table th,
+    .routine-table td {
+      text-align: center;
+    }
+
+    .routine-table td.subj {
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .routine-table td.time {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .routine-table td.empty {
+      color: #C7CEDB;
+    }
+
+    .btn-sm {
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--ink-3);
+    }
+
+    .btn-ghost.on {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-row label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .form-row input,
+    .form-row select,
+    .form-row textarea {
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--line);
+      font-size: 13.5px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .form-row textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: #fff;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      display: none;
+      z-index: 999;
+      align-items: center;
+      gap: 10px;
+      max-width: 320px;
+    }
+
+    .toast .dot {
+      background: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .profile-head {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--ink), var(--ink-3));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      font-family: 'Fraunces', serif;
+      font-size: 24px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .kv {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .kv .item {
+      border-bottom: 1px dashed var(--line);
+      padding-bottom: 10px;
+    }
+
+    .kv .item .k {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kv .item .v {
+      font-size: 14px;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .fee-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .fee-row:last-child {
+      border-bottom: none;
+    }
+
+    .fee-row .amt {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+    }
+
+    .lib-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      gap: 10px;
+    }
+
+    .lib-item:last-child {
+      border-bottom: none;
+    }
+
+    .lib-item .t {
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    .lib-item .a {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .upload-box {
+      border: 1.5px dashed var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      background: #FBFCFE;
+      cursor: pointer;
+    }
+
+    .upload-box.has-file {
+      border-color: var(--success);
+      color: var(--success);
+      background: var(--success-bg);
+      font-weight: 600;
+    }
+
+    /* Quick tiles (mobile-style dashboard) */
+    .quick-tiles {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media(max-width:860px) {
+      .quick-tiles {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .tile {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .tile .ic {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--gold-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+    }
+
+    .tile .lb {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Bottom nav (mobile) */
+    .bottom-nav {
+      display: none;
+    }
+
+    @media(max-width:860px) {
+      .bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--card);
+        border-top: 1px solid var(--line);
+        justify-content: space-around;
+        padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+        z-index: 500;
+      }
+
+      .bottom-nav .bn-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-size: 10.5px;
+        font-weight: 600;
+        padding: 4px 10px;
+      }
+
+      .bottom-nav .bn-item.active {
+        color: var(--ink);
+      }
+
+      .bottom-nav .bn-ic {
+        font-size: 18px;
+      }
+
+      main.content {
+        padding-bottom: 90px;
+      }
+    }
+
+    .chart-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend i {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @media(max-width:860px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: relative;
+        height: auto;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 14px;
+      }
+
+      .side-brand {
+        display: none;
+      }
+
+      nav.side-nav {
+        flex-direction: row;
+        padding: 0;
+      }
+
+      .nav-item {
+        white-space: nowrap;
+      }
+
+      .side-spacer {
+        display: none;
+      }
+
+      .nav-item.logout {
+        display: none;
+      }
+
+      main.content {
+        padding: 20px 16px 90px;
+      }
+
+      .auth-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .auth-brand {
+        display: none;
+      }
+
+      .kv {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= AUTH SCREEN (Login + Register) ================= -->
+  <div id="authScreen">
+    <div class="auth-wrap">
+      <div class="auth-brand">
+        <div>
+          <div class="crest">SPI</div>
+          <h1>Polytechnic Institute<br>Campus Portal</h1>
+          <div class="est">Est. 1974 · Office of the Registrar</div>
+          <p class="tag">One register for attendance, results, routine, notices and assignments — kept the way a
+            university keeps its records.</p>
+        </div>
+        <div class="ledger-lines">
+          <div><span>Academic Session</span><span>2025 – 2026</span></div>
+          <div><span>Semester</span><span>Summer, Year 4</span></div>
+          <div><span>Portal Status</span><span style="color:#B7E4C7">Open</span></div>
+        </div>
+      </div>
+
+      <div class="auth-form-side" id="authFormSide">
+        <!-- Rendered by JS: login or register form -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= APP SCREEN ================= -->
+  <div id="appScreen">
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="side-brand">
+          <div class="crest">SPI</div>
+          <div>
+            <div class="name">Polytechnic Institute</div>
+            <div class="role" id="sideRole">Student Panel</div>
+          </div>
+        </div>
+
+        <div class="nav-index">Menu</div>
+        <nav class="side-nav" id="studentNav">
+          <button class="nav-item active" data-view="dashboard"><span class="num"></span>Dashboard</button>
+          <button class="nav-item" data-view="profile"><span class="num"></span>Profile</button>
+          <button class="nav-item" data-view="attendance"><span class="num"></span>Attendance</button>
+          <button class="nav-item" data-view="results"><span class="num"></span>Results</button>
+          <button class="nav-item" data-view="routine"><span class="num"></span>Routine</button>
+          <button class="nav-item" data-view="assignments"><span class="num"></span>Assignments</button>
+          <button class="nav-item" data-view="notices"><span class="num"></span>Notices</button>
+          <button class="nav-item" data-view="subjects"><span class="num"></span>Subjects</button>
+          <button class="nav-item" data-view="fees"><span class="num"></span>Semester Fees</button>
+          <button class="nav-item" data-view="library"><span class="num"></span>Library</button>
+          <button class="nav-item" data-view="examschedule"><span class="num"></span>Exam Schedule</button>
+          <button class="nav-item" data-view="settings"><span class="num"></span>Settings</button>
+        </nav>
+
+        <nav class="side-nav" id="teacherNav" style="display:none;">
+          <button class="nav-item active" data-view="dashboard"><span class="num"></span>Dashboard</button>
+          <button class="nav-item" data-view="takeattendance"><span class="num"></span>Take Attendance</button>
+          <button class="nav-item" data-view="uploadresult"><span class="num"></span>Upload Result</button>
+          <button class="nav-item" data-view="uploadassignment"><span class="num"></span>Upload Assignment</button>
+          <button class="nav-item" data-view="routine"><span class="num"></span>Class Routine</button>
+          <button class="nav-item" data-view="studentlist"><span class="num"></span>Student List</button>
+          <button class="nav-item" data-view="noticeupload"><span class="num"></span>Notice Upload</button>
+          <button class="nav-item" data-view="messages"><span class="num"></span>Messages</button>
+          <button class="nav-item" data-view="profile"><span class="num"></span>Profile</button>
+        </nav>
+
+        <nav class="side-nav" id="adminNav" style="display:none;">
+          <button class="nav-item active" data-view="admindashboard"><span class="num">01</span>Dashboard</button>
+          <button class="nav-item" data-view="managestudents"><span class="num">02</span>Manage Students</button>
+          <button class="nav-item" data-view="manageteachers"><span class="num">03</span>Manage Teachers</button>
+          <button class="nav-item" data-view="managecourses"><span class="num">04</span>Manage Courses</button>
+          <button class="nav-item" data-view="managedepartments"><span class="num">05</span>Manage Departments</button>
+          <button class="nav-item" data-view="attendancecontrol"><span class="num">06</span>Attendance Control</button>
+          <button class="nav-item" data-view="resultmanagement"><span class="num">07</span>Result Management</button>
+          <button class="nav-item" data-view="noticeboard"><span class="num">08</span>Notice Board</button>
+          <button class="nav-item" data-view="assignmentmanagement"><span class="num">09</span>Assignment
+            Management</button>
+          <button class="nav-item" data-view="routinemanagement"><span class="num">10</span>Routine Management</button>
+          <button class="nav-item" data-view="usermanagement"><span class="num">11</span>User Management</button>
+          <button class="nav-item" data-view="reports"><span class="num">12</span>Reports</button>
+        </nav>
+
+        <div class="side-spacer"></div>
+        <button class="nav-item logout" id="logoutBtn">↩ &nbsp;Logout</button>
+      </aside>
+
+      <main class="content" id="mainContent"></main>
+    </div>
+
+    <nav class="bottom-nav" id="bottomNav"></nav>
+  </div>
+
+  <div class="toast" id="toast"><span class="dot"></span><span id="toastMsg">Saved</span></div>
+
+  <script>
+    /* ================================================================
+       STATE
+    ================================================================ */
+    let currentRole = 'student';      // student | teacher | admin
+    let currentUser = null;
+    let authMode = 'login';           // login | register
+    let regRole = 'student';          // student | teacher (registration)
+
+    /* ================================================================
+       MOCK DATA
+    ================================================================ */
+    const studentUser = { name: "MD MEHEDI HASAN", id: "CSE-21-118", dept: "Computer Science & Engineering", semester: "5th Semester", batch: "2021", session: "2023–2024", advisor: "Dr. Nusrat Jahan", email: "mehedihasan@spi.edu", phone: "+880 1711-223344", blood: "A+", cgpa: "3.71" };
+    const teacherUser = { name: "Dr. Nusrat Jahan", id: "FAC-0042", dept: "Computer Science & Engineering", designation: "Associate Professor", office: "Room 214, CSE Building", joined: "2014", email: "nusrat.jahan@anchoru.edu", phone: "+880 1911-556677", courses: "3 active courses" };
+    const adminUser = { name: "Meheraz Hosen", id: "ADM-0007", dept: "Office of the Registrar", designation: "System Administrator", office: "Admin Block, Room 12", joined: "2018", email: "hasan.mahmud@anchoru.edu", phone: "+880 1811-990011", courses: "Full system access" };
+
+    const departments = [
+      { name: "Computer Science & Engineering", head: "Dr. Nusrat Jahan", students: 412 },
+      { name: "Electrical & Electronic Engineering", head: "Prof. Kamal Hossain", students: 356 },
+      { name: "Business Administration", head: "Dr. Farida Yasmin", students: 508 },
+      { name: "English", head: "Prof. Aminul Karim", students: 210 },
+    ];
+
+    const subjects = [
+      { code: "CSE-341", name: "Database Systems", credit: 3, teacher: "Dr. Nusrat Jahan", dept: "Computer Science & Engineering" },
+      { code: "CSE-352", name: "Computer Networks", credit: 3, teacher: "Prof. Rafiq Islam", dept: "Computer Science & Engineering" },
+      { code: "CSE-363", name: "Operating Systems", credit: 3, teacher: "Dr. Shirin Akter", dept: "Computer Science & Engineering" },
+      { code: "CSE-374", name: "Software Engineering", credit: 3, teacher: "Dr. Nusrat Jahan", dept: "Computer Science & Engineering" },
+      { code: "MAT-305", name: "Numerical Methods", credit: 2, teacher: "Prof. Kamal Hossain", dept: "Electrical & Electronic Engineering" },
+    ];
+
+    const attendanceData = [
+      { code: "CSE-341", teacher: "Dr. Nusrat Jahan", present: 34, absent: 3, late: 1, total: 38 },
+      { code: "CSE-352", teacher: "Prof. Rafiq Islam", present: 29, absent: 6, late: 1, total: 36 },
+      { code: "CSE-363", teacher: "Dr. Shirin Akter", present: 36, absent: 2, late: 0, total: 38 },
+      { code: "CSE-374", teacher: "Dr. Nusrat Jahan", present: 31, absent: 5, late: 1, total: 37 },
+      { code: "MAT-305", teacher: "Prof. Kamal Hossain", present: 22, absent: 6, late: 2, total: 30 },
+    ];
+    const registerLog = ['p', 'p', 'a', 'p', 'p', 'p', 'a', 'p', 'p', 'p', 'p', 'a', 'p', 'p'];
+
+    const results = [
+      { code: "CSE-341", name: "Database Systems", marks: 88, grade: "A", gpa: 4.00, status: "graded" },
+      { code: "CSE-352", name: "Computer Networks", marks: 81, grade: "A-", gpa: 3.70, status: "graded" },
+      { code: "CSE-363", name: "Operating Systems", marks: 74, grade: "B+", gpa: 3.30, status: "graded" },
+      { code: "CSE-374", name: "Software Engineering", marks: null, grade: "—", gpa: null, status: "pending" },
+      { code: "MAT-305", name: "Numerical Methods", marks: 90, grade: "A", gpa: 4.00, status: "graded" },
+    ];
+
+    const routine = {
+      days: ["Sun", "Mon", "Tue", "Wed", "Thu"],
+      slots: ["9:00–10:15", "10:20–11:35", "11:40–12:55", "1:30–2:45", "2:50–4:05"],
+      grid: {
+        Sun: ["CSE-341", "CSE-352", "—", "CSE-363", "—"], Mon: ["MAT-305", "—", "CSE-374", "CSE-341", "—"],
+        Tue: ["CSE-352", "CSE-363", "—", "—", "MAT-305"], Wed: ["—", "CSE-374", "CSE-341", "CSE-352", "—"],
+        Thu: ["CSE-363", "—", "MAT-305", "—", "CSE-374"],
+      }
+    };
+
+    let assignments = [
+      { code: "CSE-341", title: "ER Diagram for Library Management", teacher: "Dr. Nusrat Jahan", due: "12 Jul 2026", status: "pending" },
+      { code: "CSE-352", title: "Subnetting Problem Set 4", teacher: "Prof. Rafiq Islam", due: "08 Jul 2026", status: "submitted" },
+      { code: "CSE-374", title: "Sprint Retrospective Report", teacher: "Dr. Nusrat Jahan", due: "15 Jul 2026", status: "pending" },
+      { code: "MAT-305", title: "Newton-Raphson Implementation", teacher: "Prof. Kamal Hossain", due: "05 Jul 2026", status: "graded" },
+    ];
+
+    let notices = [
+      { title: "Mid-semester exam routine published", date: "03 Jul 2026", body: "The mid-semester examination routine for Summer 2026 has been uploaded under Exam Schedule. Please verify your seat plan with the department office.", attachment: "exam-routine.txt" },
+      { title: "Library extended hours during exam week", date: "01 Jul 2026", body: "The central library will remain open until midnight from 6–20 July to support exam preparation.", attachment: null },
+      { title: "Semester fee deadline extended", date: "28 Jun 2026", body: "The deadline to clear semester fees without a late fine has been extended to 20 July 2026.", attachment: "fee-notice.txt" },
+    ];
+
+    const feeItems = [
+      { label: "Tuition Fee", amount: "৳ 42,000", status: "Paid" },
+      { label: "Lab Fee", amount: "৳ 6,500", status: "Paid" },
+      { label: "Library Fee", amount: "৳ 1,200", status: "Paid" },
+      { label: "Examination Fee", amount: "৳ 3,000", status: "Due 20 Jul" },
+      { label: "Development Fee", amount: "৳ 5,000", status: "Due 20 Jul" },
+    ];
+
+    const libraryItems = [
+      { title: "Database System Concepts, 7th Ed.", author: "Silberschatz, Korth, Sudarshan", due: "14 Jul 2026" },
+      { title: "Computer Networking: A Top-Down Approach", author: "Kurose & Ross", due: "20 Jul 2026" },
+      { title: "Design Patterns", author: "Gang of Four", due: "—", status: "Available to borrow" },
+    ];
+
+    const examSchedule = [
+      { code: "CSE-341", title: "Database Systems — Mid Term", date: "14 Jul 2026", time: "10:00 AM", room: "Hall 3" },
+      { code: "CSE-352", title: "Computer Networks — Mid Term", date: "16 Jul 2026", time: "10:00 AM", room: "Hall 1" },
+      { code: "CSE-363", title: "Operating Systems — Mid Term", date: "18 Jul 2026", time: "2:00 PM", room: "Hall 3" },
+      { code: "CSE-374", title: "Software Engineering — Mid Term", date: "20 Jul 2026", time: "10:00 AM", room: "Hall 2" },
+    ];
+
+    const myClasses = [
+      { code: "CSE-341", name: "Database Systems", students: 52, section: "6A" },
+      { code: "CSE-374", name: "Software Engineering", students: 48, section: "6B" },
+      { code: "CSE-341", name: "Database Systems", students: 39, section: "6C" },
+    ];
+
+    let studentRoster = [
+      { roll: "CSE-21-100", name: "Farhan Ahmed", dept: "Computer Science & Engineering", section: "6A", attendance: 89, cgpa: 3.71, contact: "farhan.ahmed@anchoru.edu" },
+      { roll: "CSE-21-101", name: "Mehnaz Rahman", dept: "Computer Science & Engineering", section: "6A", attendance: 94, cgpa: 3.88, contact: "mehnaz.rahman@anchoru.edu" },
+      { roll: "CSE-21-102", name: "Tanvir Hasan", dept: "Computer Science & Engineering", section: "6A", attendance: 71, cgpa: 3.20, contact: "tanvir.hasan@anchoru.edu" },
+      { roll: "CSE-21-103", name: "Sadia Islam", dept: "Computer Science & Engineering", section: "6B", attendance: 96, cgpa: 3.95, contact: "sadia.islam@anchoru.edu" },
+      { roll: "CSE-21-104", name: "Rakib Chowdhury", dept: "Computer Science & Engineering", section: "6B", attendance: 82, cgpa: 3.44, contact: "rakib.chowdhury@anchoru.edu" },
+      { roll: "CSE-21-105", name: "Nusaiba Karim", dept: "Computer Science & Engineering", section: "6C", attendance: 90, cgpa: 3.67, contact: "nusaiba.karim@anchoru.edu" },
+    ];
+
+    let teacherDirectory = [
+      { id: "FAC-0042", name: "Dr. Nusrat Jahan", dept: "Computer Science & Engineering", designation: "Associate Professor", email: "nusrat.jahan@anchoru.edu" },
+      { id: "FAC-0031", name: "Prof. Rafiq Islam", dept: "Computer Science & Engineering", designation: "Professor", email: "rafiq.islam@anchoru.edu" },
+      { id: "FAC-0056", name: "Dr. Shirin Akter", dept: "Computer Science & Engineering", designation: "Assistant Professor", email: "shirin.akter@anchoru.edu" },
+      { id: "FAC-0019", name: "Prof. Kamal Hossain", dept: "Electrical & Electronic Engineering", designation: "Professor", email: "kamal.hossain@anchoru.edu" },
+    ];
+
+    let userAccounts = [
+      { id: "CSE-21-118", name: "Farhan Ahmed", role: "Student", status: "Active" },
+      { id: "CSE-21-101", name: "Mehnaz Rahman", role: "Student", status: "Active" },
+      { id: "FAC-0042", name: "Dr. Nusrat Jahan", role: "Teacher", status: "Active" },
+      { id: "FAC-0031", name: "Prof. Rafiq Islam", role: "Teacher", status: "Active" },
+      { id: "ADM-0007", name: "Hasan Mahmud", role: "Admin", status: "Active" },
+      { id: "CSE-21-102", name: "Tanvir Hasan", role: "Student", status: "Suspended" },
+    ];
+
+    const messages = [
+      { from: "Sadia Islam", role: "Student · CSE-21-103", subject: "Question about the ER diagram assignment", body: "Could you clarify whether we should include weak entities in the diagram for the library system?", time: "Today, 9:14 AM", unread: true },
+      { from: "Department Office", role: "Administration", subject: "Mid-term invigilation duty roster", body: "You have been assigned invigilation duty for Hall 3 on 14 July, 10:00 AM. Please confirm availability.", time: "Yesterday, 4:02 PM", unread: true },
+      { from: "Rakib Chowdhury", role: "Student · CSE-21-104", subject: "Requesting attendance correction", body: "I was marked absent on 2 July but I attended the class. Could you please check the register?", time: "2 days ago", unread: false },
+      { from: "Dr. Shirin Akter", role: "Colleague · CSE Dept.", subject: "Joint question paper review", body: "Let's meet Thursday to finalize the Operating Systems mid-term paper before it goes to print.", time: "3 days ago", unread: false },
+    ];
+
+    /* ================================================================
+       HELPERS
+    ================================================================ */
+    function todayStr() { return new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }); }
+    function showToast(msg) { const t = document.getElementById('toast'); document.getElementById('toastMsg').textContent = msg; t.style.display = 'flex'; clearTimeout(window.__toastTimer); window.__toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2600); }
+    function marksToGrade(m) {
+      if (m === null || m === '' || isNaN(m)) return { grade: '—', gpa: null };
+      m = Number(m);
+      if (m >= 80) return { grade: 'A', gpa: 4.00 };
+      if (m >= 75) return { grade: 'A-', gpa: 3.70 };
+      if (m >= 70) return { grade: 'B+', gpa: 3.30 };
+      if (m >= 65) return { grade: 'B', gpa: 3.00 };
+      if (m >= 60) return { grade: 'B-', gpa: 2.70 };
+      if (m >= 55) return { grade: 'C+', gpa: 2.30 };
+      if (m >= 50) return { grade: 'C', gpa: 2.00 };
+      if (m >= 40) return { grade: 'D', gpa: 1.00 };
+      return { grade: 'F', gpa: 0.00 };
+    }
+    function progressClass(pct) { return pct >= 75 ? '' : pct >= 60 ? 'mid' : 'low'; }
+    function hasEditPermission(targetId) {
+      // Only the account that is logged in may edit its own record.
+      // Admins may additionally edit records inside the Manage* screens (their job).
+      if (!currentUser) return false;
+      if (currentRole === 'admin') return true;
+      return currentUser.id === targetId;
+    }
+    function syncUserRecord(oldId, updated) {
+      // Keep directory/roster tables in sync when someone edits their own profile.
+      const s = studentRoster.find(x => x.roll === oldId); if (s) { s.name = updated.name; s.contact = updated.email; }
+      const t = teacherDirectory.find(x => x.id === oldId); if (t) { t.name = updated.name; t.email = updated.email; }
+      const u = userAccounts.find(x => x.id === oldId); if (u) { u.name = updated.name; }
+    }
+    function downloadTextFile(filename, content) {
+      const blob = new Blob([content], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; document.body.appendChild(a); a.click();
+      document.body.removeChild(a); URL.revokeObjectURL(url);
+    }
+    function printReport(title, bodyHtml) {
+      const w = window.open('', '_blank');
+      w.document.write(`<html><head><title>${title}</title><style>
+    body{font-family:Georgia,serif; padding:40px; color:#1A2233;}
+    h1{font-size:22px; border-bottom:2px solid #B8862E; padding-bottom:10px;}
+    table{width:100%; border-collapse:collapse; margin-top:16px;}
+    th,td{border:1px solid #ccc; padding:8px 10px; font-size:13px; text-align:left;}
+    th{background:#F6EEDD;}
+    .stamp{margin-top:30px; font-size:11px; color:#666;}
+  </style></head><body>
+    <h1>Anchor University — ${title}</h1>
+    ${bodyHtml}
+    <div class="stamp">Generated ${new Date().toLocaleString()} · Anchor University Campus Portal</div>
+  </body></html>`);
+      w.document.close();
+      w.focus();
+      setTimeout(() => w.print(), 300);
+    }
+
+    /* ================================================================
+       AUTH SCREEN RENDERING
+    ================================================================ */
+    function renderAuth() {
+      document.getElementById('authFormSide').innerHTML = authMode === 'login' ? loginFormHTML() : registerFormHTML();
+    }
+
+    function loginFormHTML() {
+      const roleMeta = {
+        student: { tag: "Student ID Card", title: "Roll · CSE-21-118", label: "Student ID / Roll Number", ph: "e.g. CSE-21-118", btn: "Sign in as Student" },
+        teacher: { tag: "Faculty ID Card", title: "Faculty · FAC-0042", label: "Faculty ID", ph: "e.g. FAC-0042", btn: "Sign in as Teacher" },
+        admin: { tag: "Admin ID Card", title: "Admin · ADM-0007", label: "Admin ID", ph: "e.g. ADM-0007", btn: "Sign in as Admin" },
+      };
+      const m = roleMeta[currentRole];
+      return `
+    <div class="role-tabs">
+      <button class="role-tab ${currentRole === 'student' ? 'active' : ''}" data-action="setRole" data-arg="student">Student</button>
+      <button class="role-tab ${currentRole === 'teacher' ? 'active' : ''}" data-action="setRole" data-arg="teacher">Teacher</button>
+      <button class="role-tab ${currentRole === 'admin' ? 'active' : ''}" data-action="setRole" data-arg="admin">Admin</button>
+    </div>
+    <div class="id-card">
+      <div class="id-tag">${m.tag}</div>
+      <h3>${m.title}</h3>
+      <div class="id-sub">Department of Computer Science &amp; Engineering</div>
+    </div>
+    <div style="margin-top:20px;">
+      <div class="login-error" id="loginError">Please enter an ID to continue.</div>
+      <div class="field"><label>${m.label}</label><input type="text" id="loginId" placeholder="${m.ph}"></div>
+      <div class="field"><label>Password</label><input type="password" id="loginPass" placeholder="••••••••"></div>
+      <div class="hint">Demo mode — any ID and password will work.</div>
+      <button class="btn-primary" data-action="doLogin">${m.btn}</button>
+      ${currentRole !== 'admin' ? `<div class="switch-link">New ${currentRole}? <button data-action="goRegister" data-arg="${currentRole}">Create an account</button></div>` : ''}
+      <div class="demo-note">Demo credentials: any ID + any password. Try <span class="mono">CSE-21-118</span> (student), <span class="mono">FAC-0042</span> (teacher), or <span class="mono">ADM-0007</span> (admin).</div>
+    </div>
+  `;
+    }
+
+    function registerFormHTML() {
+      return `
+    <div class="reg-toggle">
+      <button class="${regRole === 'student' ? 'active' : ''}" data-action="setRegRole" data-arg="student">Student Registration</button>
+      <button class="${regRole === 'teacher' ? 'active' : ''}" data-action="setRegRole" data-arg="teacher">Teacher Registration</button>
+    </div>
+    ${regRole === 'student' ? `
+      <div class="field"><label>Student ID</label><input type="text" id="regId" placeholder="e.g. CSE-22-045"></div>
+      <div class="field"><label>Name</label><input type="text" id="regName" placeholder="Full name" style="font-family:'Inter',sans-serif;"></div>
+      <div class="grid2col">
+        <div class="field"><label>Department</label><select id="regDept">${departments.map(d => `<option>${d.name}</option>`).join('')}</select></div>
+        <div class="field"><label>Semester</label><select id="regSemester"><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option><option selected>6th</option><option>7th</option><option>8th</option></select></div>
+      </div>
+      <div class="field"><label>Email</label><input type="email" id="regEmail" placeholder="you@anchoru.edu"></div>
+      <div class="field"><label>Phone</label><input type="tel" id="regPhone" placeholder="+880 1XXX-XXXXXX"></div>
+      <div class="grid2col">
+        <div class="field"><label>Password</label><input type="password" id="regPass" placeholder="••••••••"></div>
+        <div class="field"><label>Confirm Password</label><input type="password" id="regPass2" placeholder="••••••••"></div>
+      </div>
+    ` : `
+      <div class="field"><label>Teacher ID</label><input type="text" id="regId" placeholder="e.g. FAC-0077"></div>
+      <div class="field"><label>Name</label><input type="text" id="regName" placeholder="Full name" style="font-family:'Inter',sans-serif;"></div>
+      <div class="grid2col">
+        <div class="field"><label>Department</label><select id="regDept">${departments.map(d => `<option>${d.name}</option>`).join('')}</select></div>
+        <div class="field"><label>Designation</label><select id="regDesignation"><option>Lecturer</option><option>Assistant Professor</option><option selected>Associate Professor</option><option>Professor</option></select></div>
+      </div>
+      <div class="field"><label>Email</label><input type="email" id="regEmail" placeholder="you@anchoru.edu"></div>
+      <div class="field"><label>Phone</label><input type="tel" id="regPhone" placeholder="+880 1XXX-XXXXXX"></div>
+      <div class="field"><label>Password</label><input type="password" id="regPass" placeholder="••••••••"></div>
+    `}
+    <div class="login-error" id="regError">Please fill in all required fields.</div>
+    <button class="btn-primary" data-action="doRegister" style="margin-top:4px;">Register</button>
+    <div class="switch-link">Already have an account? <button data-action="goLogin">Sign in</button></div>
+  `;
+    }
+
+    /* ================================================================
+       LOGIN / REGISTER LOGIC
+    ================================================================ */
+    function setRole(role) { currentRole = role; renderAuth(); }
+    function setRegRole(role) { regRole = role; renderAuth(); }
+    function goRegister(role) { authMode = 'register'; regRole = role || 'student'; renderAuth(); }
+    function goLogin() { authMode = 'login'; renderAuth(); }
+
+    function doLogin() {
+      const idEl = document.getElementById('loginId');
+      const id = idEl.value.trim();
+      if (!id) { document.getElementById('loginError').style.display = 'block'; return; }
+      const base = currentRole === 'student' ? studentUser : currentRole === 'teacher' ? teacherUser : adminUser;
+      currentUser = { ...base, id: id };
+      enterApp();
+    }
+
+    function doRegister() {
+      const id = document.getElementById('regId').value.trim();
+      const name = document.getElementById('regName').value.trim();
+      const pass = document.getElementById('regPass').value;
+      if (!id || !name || !pass) { document.getElementById('regError').style.display = 'block'; return; }
+      showToast(`${regRole === 'student' ? 'Student' : 'Teacher'} account created for ${name}`);
+      userAccounts.push({ id, name, role: regRole === 'student' ? 'Student' : 'Teacher', status: 'Active' });
+      currentRole = regRole;
+      authMode = 'login';
+      renderAuth();
+      const idField = document.getElementById('loginId');
+      if (idField) idField.value = id;
+    }
+
+    function enterApp() {
+      document.getElementById('authScreen').style.display = 'none';
+      document.getElementById('appScreen').style.display = 'block';
+      const roleLabel = currentRole === 'student' ? 'Student Panel' : currentRole === 'teacher' ? 'Teacher Panel' : 'Admin Panel';
+      document.getElementById('sideRole').textContent = roleLabel;
+      document.getElementById('studentNav').style.display = currentRole === 'student' ? 'flex' : 'none';
+      document.getElementById('teacherNav').style.display = currentRole === 'teacher' ? 'flex' : 'none';
+      document.getElementById('adminNav').style.display = currentRole === 'admin' ? 'flex' : 'none';
+      renderBottomNav();
+      const homeView = currentRole === 'admin' ? 'admindashboard' : 'dashboard';
+      setActiveNav(homeView);
+      renderView(homeView);
+    }
+
+    function logout() {
+      currentUser = null; authMode = 'login'; profileEditMode = false;
+      document.getElementById('appScreen').style.display = 'none';
+      document.getElementById('authScreen').style.display = 'flex';
+      renderAuth();
+    }
+
+    function renderBottomNav() {
+      const bn = document.getElementById('bottomNav');
+      const homeView = currentRole === 'admin' ? 'admindashboard' : 'dashboard';
+      const noticeView = currentRole === 'student' ? 'notices' : currentRole === 'teacher' ? 'noticeupload' : 'noticeboard';
+      const settingsView = currentRole === 'admin' ? 'reports' : 'settings';
+      const settingsLabel = currentRole === 'admin' ? 'Reports' : 'Settings';
+      bn.innerHTML = `
+    <button class="bn-item" data-view="${homeView}"><span class="bn-ic">🏠</span>Home</button>
+    <button class="bn-item" data-view="${noticeView}"><span class="bn-ic">🔔</span>Notice</button>
+    <button class="bn-item" data-view="profile"><span class="bn-ic">👤</span>Profile</button>
+    <button class="bn-item" data-view="${settingsView}"><span class="bn-ic">⚙️</span>${settingsLabel}</button>
+  `;
+    }
+
+    /* ================================================================
+       NAV / VIEW SWITCHING
+    ================================================================ */
+    function setActiveNav(view) {
+      document.querySelectorAll('.nav-item[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+      document.querySelectorAll('.bn-item[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+    }
+
+    function renderView(view) {
+      setActiveNav(view);
+      document.getElementById('mainContent').innerHTML = viewHTML(view);
+      window.scrollTo(0, 0);
+    }
+
+    function topbar(eyebrow, title) {
+      return `<div class="topbar">
+    <div><div class="greet-eyebrow">${eyebrow}</div><h2>${title}</h2><div class="today">${todayStr()}</div></div>
+    <div class="chip"><span class="dot"></span> ${currentUser.name} · ${currentUser.id}</div>
+  </div>`;
+    }
+
+    function viewHTML(view) {
+      if (currentRole === 'student') return studentView(view);
+      if (currentRole === 'teacher') return teacherView(view);
+      return adminView(view);
+    }
+
+    /* ================================================================
+       STUDENT VIEWS
+    ================================================================ */
+    function studentView(view) {
+      switch (view) {
+        case 'dashboard': return studentDashboard();
+        case 'profile': return profileView(currentUser, "Student Record");
+        case 'attendance': return studentAttendance();
+        case 'results': return studentResults();
+        case 'routine': return routineView();
+        case 'assignments': return studentAssignments();
+        case 'notices': return noticesView();
+        case 'subjects': return subjectsView();
+        case 'fees': return feesView();
+        case 'library': return libraryView();
+        case 'examschedule': return examScheduleView();
+        case 'settings': return settingsView();
+        default: return studentDashboard();
+      }
+    }
+
+    function quickTiles(items) {
+      return `<div class="quick-tiles">${items.map(t => `
+    <button class="tile" data-action="gotoView" data-arg="${t.view}">
+      <div class="ic">${t.icon}</div><div class="lb">${t.label}</div>
+    </button>`).join('')}</div>`;
+    }
+
+    function studentDashboard() {
+      const avgAtt = Math.round(attendanceData.reduce((s, a) => s + a.present / a.total, 0) / attendanceData.length * 100);
+      const pendingAssign = assignments.filter(a => a.status === 'pending').length;
+      return `
+  ${topbar('Overview', 'Dashboard')}
+  ${quickTiles([
+        { icon: '📋', label: 'Attendance', view: 'attendance' },
+        { icon: '📊', label: 'Result', view: 'results' },
+        { icon: '🗓️', label: 'Routine', view: 'routine' },
+        { icon: '📝', label: 'Assignment', view: 'assignments' },
+        { icon: '🔔', label: 'Notice', view: 'notices' },
+        { icon: '👤', label: 'Profile', view: 'profile' },
+      ])}
+  <div class="grid grid-4">
+    <div class="card stat-card"><div class="label">Attendance Avg.</div><div class="value">${avgAtt}%</div><div class="sub">Across 5 subjects</div></div>
+    <div class="card stat-card"><div class="label">CGPA</div><div class="value">${studentUser.cgpa}</div><div class="sub">Out of 4.00</div></div>
+    <div class="card stat-card"><div class="label">Pending Assignments</div><div class="value">${pendingAssign}</div><div class="sub">Due this month</div></div>
+    <div class="card stat-card"><div class="label">Notices</div><div class="value">${notices.length}</div><div class="sub">New this week</div></div>
+  </div>
+  <div class="grid grid-2" style="margin-top:20px;">
+    <div class="card">
+      <div class="section-title"><h3>Today's Classes</h3><span class="see-all" data-action="gotoView" data-arg="routine">Full routine →</span></div>
+      <div class="table-wrap"><table>
+        <tr><th>Time</th><th>Subject</th><th>Room</th></tr>
+        <tr><td class="mono">9:00–10:15</td><td>Database Systems</td><td>Room 402</td></tr>
+        <tr><td class="mono">10:20–11:35</td><td>Computer Networks</td><td>Room 210</td></tr>
+        <tr><td class="mono">1:30–2:45</td><td>Operating Systems</td><td>Room 108</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="section-title"><h3>Latest Notice</h3><span class="see-all" data-action="gotoView" data-arg="notices">All notices →</span></div>
+      <div class="notice-item"><h4>${notices[0].title}</h4><p>${notices[0].body}</p><div class="meta"><span>${notices[0].date}</span></div></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:20px;">
+    <div class="section-title"><h3>Assignments Due Soon</h3><span class="see-all" data-action="gotoView" data-arg="assignments">View all →</span></div>
+    <div class="table-wrap"><table>
+      <tr><th>Subject</th><th>Title</th><th>Due</th><th>Status</th></tr>
+      ${assignments.map(a => `<tr><td class="mono">${a.code}</td><td>${a.title}</td><td>${a.due}</td><td><span class="badge ${a.status === 'pending' ? 'pending' : a.status === 'graded' ? 'graded' : 'present'}">${a.status}</span></td></tr>`).join('')}
+    </table></div>
+  </div>`;
+    }
+
+    let profileEditMode = false;
+
+    function profileView(user, tag) {
+      const initials = user.name.split(' ').map(w => w[0]).slice(0, 2).join('');
+      const canEdit = hasEditPermission(user.id);
+      if (profileEditMode && canEdit) {
+        return `
+    ${topbar(tag, 'Profile')}
+    <div class="card">
+      <div class="profile-head">
+        <div class="avatar">${initials}</div>
+        <div><h3 style="font-size:20px;">Editing your profile</h3><div style="color:var(--muted); font-size:13px; margin-top:3px;">Only you can edit this record (${user.id})</div></div>
+      </div>
+      <div class="grid grid-3" style="margin-top:18px;">
+        <div class="form-row"><label>Full Name</label><input type="text" id="pfName" value="${user.name}"></div>
+        <div class="form-row"><label>Email</label><input type="email" id="pfEmail" value="${user.email}"></div>
+        <div class="form-row"><label>Phone</label><input type="tel" id="pfPhone" value="${user.phone}"></div>
+        ${currentRole === 'student' ? `
+        <div class="form-row"><label>Semester</label><input type="text" id="pfSemester" value="${user.semester}"></div>
+        <div class="form-row"><label>Blood Group</label><input type="text" id="pfBlood" value="${user.blood}"></div>
+        ` : `
+        <div class="form-row"><label>Designation</label><input type="text" id="pfDesignation" value="${user.designation}"></div>
+        <div class="form-row"><label>Office</label><input type="text" id="pfOffice" value="${user.office}"></div>
+        `}
+      </div>
+      <div style="display:flex; gap:10px; margin-top:6px;">
+        <button class="btn-primary" style="width:auto; padding-left:22px; padding-right:22px;" data-action="saveProfile">Save Changes</button>
+        <button class="btn-ghost" data-action="cancelProfileEdit">Cancel</button>
+      </div>
+    </div>`;
+      }
+      return `
+  ${topbar(tag, 'Profile')}
+  <div class="card">
+    <div class="profile-head">
+      <div class="avatar">${initials}</div>
+      <div style="flex:1;"><h3 style="font-size:20px;">${user.name}</h3><div style="color:var(--muted); font-size:13px; margin-top:3px;">${user.dept}</div></div>
+      ${canEdit ? `<button class="btn-ghost" data-action="toggleProfileEdit">✎ Edit Profile</button>` : ''}
+    </div>
+    <div class="kv">
+      ${currentRole === 'student' ? `
+      <div class="item"><div class="k">Student ID</div><div class="v">${user.id}</div></div>
+      <div class="item"><div class="k">Semester</div><div class="v">${user.semester}</div></div>
+      <div class="item"><div class="k">Batch</div><div class="v">${user.batch}</div></div>
+      <div class="item"><div class="k">Session</div><div class="v">${user.session}</div></div>
+      <div class="item"><div class="k">Academic Advisor</div><div class="v">${user.advisor}</div></div>
+      <div class="item"><div class="k">CGPA</div><div class="v">${user.cgpa}</div></div>
+      <div class="item"><div class="k">Blood Group</div><div class="v">${user.blood}</div></div>
+      <div class="item"><div class="k">Email</div><div class="v">${user.email}</div></div>
+      <div class="item"><div class="k">Phone</div><div class="v">${user.phone}</div></div>
+      ` : `
+      <div class="item"><div class="k">${currentRole === 'admin' ? 'Admin' : 'Faculty'} ID</div><div class="v">${user.id}</div></div>
+      <div class="item"><div class="k">Designation</div><div class="v">${user.designation}</div></div>
+      <div class="item"><div class="k">Office</div><div class="v">${user.office}</div></div>
+      <div class="item"><div class="k">Joined</div><div class="v">${user.joined}</div></div>
+      <div class="item"><div class="k">${currentRole === 'admin' ? 'Access Level' : 'Active Courses'}</div><div class="v">${user.courses}</div></div>
+      <div class="item"><div class="k">Email</div><div class="v">${user.email}</div></div>
+      <div class="item"><div class="k">Phone</div><div class="v">${user.phone}</div></div>
+      `}
+    </div>
+  </div>`;
+    }
+
+    function studentAttendance() {
+      const avgAtt = Math.round(attendanceData.reduce((s, a) => s + a.present / a.total, 0) / attendanceData.length * 100);
+      return `
+  ${topbar('Register', 'Attendance')}
+  <div class="grid grid-4"><div class="card stat-card"><div class="label">Overall Average</div><div class="value">${avgAtt}%</div><div class="sub">Minimum required: 75%</div></div></div>
+  <div class="card" style="margin-top:18px;">
+    <div class="section-title"><h3>Subject-wise Attendance</h3></div>
+    <div class="table-wrap"><table>
+      <tr><th>Code</th><th>Subject</th><th>Teacher</th><th>Present</th><th>Absent</th><th>Late</th><th>%</th><th style="width:120px;">Progress</th></tr>
+      ${attendanceData.map(a => {
+        const pct = Math.round(a.present / a.total * 100);
+        const code = subjects.find(s => s.code === a.code);
+        return `<tr><td class="mono">${a.code}</td><td>${code ? code.name : ''}</td><td>${a.teacher}</td><td>${a.present}</td><td>${a.absent}</td><td>${a.late}</td>
+          <td><span class="badge ${pct >= 75 ? 'present' : 'absent'}">${pct}%</span></td>
+          <td><div class="progress-track"><div class="progress-fill ${progressClass(pct)}" style="width:${pct}%;"></div></div></td></tr>`;
+      }).join('')}
+    </table></div>
+  </div>
+  <div class="card" style="margin-top:18px;">
+    <div class="section-title"><h3>Recent Register — CSE-341 (Database Systems)</h3></div>
+    <div class="register-grid">${registerLog.map(v => `<div class="register-cell ${v}">${v === 'p' ? 'P' : 'A'}</div>`).join('')}</div>
+    <div style="font-size:11.5px; color:var(--muted); margin-top:10px;">Last 14 sessions · P = Present · A = Absent</div>
+  </div>`;
+    }
+
+    function studentResults() {
+      const validGpa = results.filter(r => r.gpa !== null);
+      const cgpa = (validGpa.reduce((s, r) => s + r.gpa, 0) / validGpa.length).toFixed(2);
+      return `
+  ${topbar('Transcript', 'Results')}
+  <div class="grid grid-4"><div class="card stat-card"><div class="label">Semester GPA</div><div class="value">${cgpa}</div><div class="sub">Summer 2026 (provisional)</div></div></div>
+  <div class="card" style="margin-top:18px;">
+    <div class="section-title"><h3>Course Results</h3><button class="btn-ghost" data-action="downloadResult">⬇ Download Result PDF</button></div>
+    <div class="table-wrap"><table>
+      <tr><th>Code</th><th>Subject</th><th>Marks</th><th>Grade</th><th>Grade Point</th><th>Status</th></tr>
+      ${results.map(r => `<tr><td class="mono">${r.code}</td><td>${r.name}</td><td>${r.marks !== null ? r.marks : '—'}</td><td>${r.grade}</td><td>${r.gpa !== null ? r.gpa.toFixed(2) : '—'}</td><td><span class="badge ${r.status}">${r.status}</span></td></tr>`).join('')}
+    </table></div>
+  </div>`;
+    }
+
+    function routineView() {
+      return `
+  ${topbar('Weekly Schedule', currentRole === 'teacher' ? 'Class Routine' : 'Routine')}
+  <div class="card"><div class="table-wrap"><table class="routine-table">
+    <tr><th>Time</th>${routine.days.map(d => `<th>${d}</th>`).join('')}</tr>
+    ${routine.slots.map((slot, i) => `<tr><td class="time">${slot}</td>${routine.days.map(d => {
+        const val = routine.grid[d][i];
+        const subj = subjects.find(s => s.code === val);
+        return `<td class="${val === '—' ? 'empty' : 'subj'}">${val}${subj ? `<br><span style="font-size:10px; color:var(--muted); font-weight:400;">${subj.teacher.split(' ').slice(-1)}</span>` : ''}</td>`;
+      }).join('')}</tr>`).join('')}
+  </table></div></div>`;
+    }
+
+    function studentAssignments() {
+      return `
+  ${topbar('Coursework', 'Assignments')}
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="section-title"><h3>All Assignments</h3></div>
+      <div class="table-wrap"><table>
+        <tr><th>Subject</th><th>Teacher</th><th>Title</th><th>Due</th><th>Status</th><th></th></tr>
+        ${assignments.map((a, i) => `<tr>
+          <td class="mono">${a.code}</td><td>${a.teacher || '—'}</td><td>${a.title}</td><td>${a.due}</td>
+          <td><span class="badge ${a.status === 'pending' ? 'pending' : a.status === 'graded' ? 'graded' : 'present'}">${a.status}</span></td>
+          <td>${a.status === 'pending' ? `<button class="btn-sm" data-action="quickSubmit" data-arg="${i}">Upload</button>` : ''}</td>
+        </tr>`).join('')}
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="section-title"><h3>Upload Assignment</h3></div>
+      <div class="form-row"><label>Subject</label><select id="assignSubj">${subjects.map(s => `<option value="${s.code}">${s.code} — ${s.name}</option>`).join('')}</select></div>
+      <div class="form-row"><label>Title</label><input type="text" id="assignTitle" placeholder="e.g. Lab Report 3"></div>
+      <div class="form-row"><label>Deadline</label><input type="date" id="assignDue"></div>
+      <div class="form-row">
+        <label>Choose File</label>
+        <input type="file" id="assignFile" style="display:none;">
+        <div class="upload-box" id="assignUploadBox" data-action="pickFile" data-arg="assignFile">Click to choose a file (demo — nothing is actually uploaded to a server)</div>
+      </div>
+      <div class="form-row"><label>Submission Status</label><div><span class="badge pending" id="submissionStatus">Not submitted</span></div></div>
+      <button class="btn-primary" data-action="submitAssignment">Submit Assignment</button>
+    </div>
+  </div>`;
+    }
+
+    function noticesView() {
+      return `
+  ${topbar('Announcements', 'Notices')}
+  <div class="card">
+    ${notices.map((n, i) => `<div class="notice-item"><h4>${n.title}</h4><p>${n.body}</p>
+      <div class="meta"><span>${n.date}</span>${n.attachment ? `<button class="btn-ghost" style="padding:4px 10px; font-size:10.5px;" data-action="downloadNotice" data-arg="${i}">⬇ Attachment</button>` : ''}</div>
+    </div>`).join('')}
+  </div>`;
+    }
+
+    function subjectsView() {
+      return `${topbar('Curriculum', 'Subjects')}<div class="card"><div class="table-wrap"><table>
+    <tr><th>Code</th><th>Subject</th><th>Credit</th><th>Instructor</th></tr>
+    ${subjects.map(s => `<tr><td class="mono">${s.code}</td><td>${s.name}</td><td>${s.credit}</td><td>${s.teacher}</td></tr>`).join('')}
+  </table></div></div>`;
+    }
+
+    function feesView() {
+      const total = feeItems.reduce((s, f) => s + parseInt(f.amount.replace(/[^\d]/g, '')), 0);
+      const due = feeItems.filter(f => f.status.startsWith('Due')).length;
+      return `
+  ${topbar('Accounts', 'Semester Fees')}
+  <div class="grid grid-4"><div class="card stat-card"><div class="label">Total Assessed</div><div class="value" style="font-size:22px;">৳ ${total.toLocaleString()}</div><div class="sub">${due} item(s) due</div></div></div>
+  <div class="card" style="margin-top:18px;">
+    <div class="section-title"><h3>Fee Breakdown</h3></div>
+    ${feeItems.map(f => `<div class="fee-row"><span>${f.label}</span><span class="amt">${f.amount}</span><span class="badge ${f.status === 'Paid' ? 'graded' : 'pending'}">${f.status}</span></div>`).join('')}
+    <button class="btn-primary" style="margin-top:16px;" data-action="payDues">Pay Outstanding Dues</button>
+  </div>`;
+    }
+
+    function libraryView() {
+      return `${topbar('Learning Resources', 'Library')}<div class="card">
+    <div class="section-title"><h3>Borrowed & Available Titles</h3></div>
+    ${libraryItems.map(l => `<div class="lib-item"><div><div class="t">${l.title}</div><div class="a">${l.author}</div></div><div>${l.status ? `<span class="badge graded">${l.status}</span>` : `<span class="badge pending">Due ${l.due}</span>`}</div></div>`).join('')}
+  </div>`;
+    }
+
+    function examScheduleView() {
+      return `${topbar('Assessment Calendar', 'Exam Schedule')}<div class="card"><div class="table-wrap"><table>
+    <tr><th>Code</th><th>Exam</th><th>Date</th><th>Time</th><th>Room</th></tr>
+    ${examSchedule.map(e => `<tr><td class="mono">${e.code}</td><td>${e.title}</td><td>${e.date}</td><td>${e.time}</td><td>${e.room}</td></tr>`).join('')}
+  </table></div></div>`;
+    }
+
+    let notificationPref = 'All notices & grades';
+
+    function settingsView() {
+      const canEdit = hasEditPermission(currentUser.id);
+      return `
+  ${topbar('Preferences', 'Settings')}
+  <div class="card" style="max-width:560px;">
+    <div style="font-size:12px; color:var(--muted); margin-bottom:16px; background:var(--gold-pale); padding:10px 14px; border-radius:8px;">
+      🔒 Signed in as <strong>${currentUser.id}</strong> — only this account can edit these settings.
+    </div>
+    <div class="form-row"><label>Display Name</label><input type="text" id="setName" value="${currentUser.name}" ${canEdit ? '' : 'disabled'}></div>
+    <div class="form-row"><label>Email</label><input type="email" id="setEmail" value="${currentUser.email}" ${canEdit ? '' : 'disabled'}></div>
+    <div class="form-row"><label>Phone</label><input type="tel" id="setPhone" value="${currentUser.phone}" ${canEdit ? '' : 'disabled'}></div>
+    <div class="form-row"><label>Email Notifications</label>
+      <select id="setNotif" ${canEdit ? '' : 'disabled'}>
+        ${['All notices & grades', 'Notices only', 'Off'].map(o => `<option ${notificationPref === o ? 'selected' : ''}>${o}</option>`).join('')}
+      </select>
+    </div>
+    <div class="grid grid-3">
+      <div class="form-row"><label>New Password</label><input type="password" id="setPass1" placeholder="Leave blank to keep current" ${canEdit ? '' : 'disabled'}></div>
+      <div class="form-row"><label>Confirm New Password</label><input type="password" id="setPass2" placeholder="Repeat new password" ${canEdit ? '' : 'disabled'}></div>
+    </div>
+    <button class="btn-primary" data-action="saveSettings" ${canEdit ? '' : 'disabled'}>Save Changes</button>
+  </div>`;
+    }
+
+    /* ================================================================
+       TEACHER VIEWS
+    ================================================================ */
+    function teacherView(view) {
+      switch (view) {
+        case 'dashboard': return teacherDashboard();
+        case 'profile': return profileView(currentUser, "Faculty Record");
+        case 'takeattendance': return takeAttendanceView();
+        case 'uploadresult': return enterResultsView();
+        case 'uploadassignment': return manageAssignmentsView();
+        case 'routine': return routineView();
+        case 'studentlist': return studentListView();
+        case 'noticeupload': return postNoticeView();
+        case 'messages': return messagesView();
+        case 'settings': return settingsView();
+        default: return teacherDashboard();
+      }
+    }
+
+    function teacherDashboard() {
+      return `
+  ${topbar('Overview', 'Dashboard')}
+  ${quickTiles([
+        { icon: '📋', label: 'Attendance', view: 'takeattendance' },
+        { icon: '📊', label: 'Result', view: 'uploadresult' },
+        { icon: '🗓️', label: 'Routine', view: 'routine' },
+        { icon: '📝', label: 'Assignment', view: 'uploadassignment' },
+        { icon: '🔔', label: 'Notice', view: 'noticeupload' },
+        { icon: '👤', label: 'Profile', view: 'profile' },
+      ])}
+  <div class="grid grid-4">
+    <div class="card stat-card"><div class="label">Active Courses</div><div class="value">3</div><div class="sub">This semester</div></div>
+    <div class="card stat-card"><div class="label">Total Students</div><div class="value">${myClasses.reduce((s, c) => s + c.students, 0)}</div><div class="sub">Across all sections</div></div>
+    <div class="card stat-card"><div class="label">Ungraded Assignments</div><div class="value">${assignments.filter(a => a.status !== 'graded').length}</div><div class="sub">Awaiting review</div></div>
+    <div class="card stat-card"><div class="label">Notices Posted</div><div class="value">${notices.length}</div><div class="sub">This semester</div></div>
+  </div>
+  <div class="grid grid-2" style="margin-top:20px;">
+    <div class="card">
+      <div class="section-title"><h3>Today's Classes</h3><span class="see-all" data-action="gotoView" data-arg="routine">Full routine →</span></div>
+      <div class="table-wrap"><table><tr><th>Time</th><th>Course</th><th>Section</th></tr>
+        <tr><td class="mono">9:00–10:15</td><td>Database Systems</td><td>6A</td></tr>
+        <tr><td class="mono">1:30–2:45</td><td>Database Systems</td><td>6C</td></tr>
+        <tr><td class="mono">2:50–4:05</td><td>Software Engineering</td><td>6B</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="section-title"><h3>My Classes</h3><span class="see-all" data-action="gotoView" data-arg="studentlist">Student list →</span></div>
+      <div class="table-wrap"><table><tr><th>Code</th><th>Course</th><th>Section</th><th>Students</th></tr>
+        ${myClasses.map(c => `<tr><td class="mono">${c.code}</td><td>${c.name}</td><td>${c.section}</td><td>${c.students}</td></tr>`).join('')}
+      </table></div>
+    </div>
+  </div>`;
+    }
+
+    function takeAttendanceView() {
+      const students = studentRoster.slice(0, 6);
+      return `
+  ${topbar('Register', 'Take Attendance')}
+  <div class="card">
+    <div class="grid grid-3">
+      <div class="form-row"><label>Select Department</label><select>${departments.map(d => `<option>${d.name}</option>`).join('')}</select></div>
+      <div class="form-row"><label>Select Semester</label><select><option>6th</option><option>5th</option><option>4th</option></select></div>
+      <div class="form-row"><label>Select Subject</label><select id="attCourse">${myClasses.map(c => `<option>${c.code} — Section ${c.section}</option>`).join('')}</select></div>
+    </div>
+    <div class="section-title"><h3>Student List — Mark Attendance</h3></div>
+    <div class="table-wrap"><table>
+      <tr><th>Roll</th><th>Student</th><th>Status</th></tr>
+      ${students.map((s, i) => `<tr>
+        <td class="mono">${s.roll}</td><td>${s.name}</td>
+        <td>
+          <button class="btn-ghost" id="p${i}" data-action="markPresent" data-arg="${i}" style="margin-right:6px;">☑ Present</button>
+          <button class="btn-ghost" id="l${i}" data-action="markLate" data-arg="${i}" style="margin-right:6px;">Late</button>
+          <button class="btn-ghost" id="a${i}" data-action="markAbsent" data-arg="${i}">☐ Absent</button>
+        </td>
+      </tr>`).join('')}
+    </table></div>
+    <button class="btn-primary" style="margin-top:16px; width:auto; padding-left:24px; padding-right:24px;" data-action="saveAttendance">Save Attendance</button>
+  </div>`;
+    }
+
+    function enterResultsView() {
+      const students = studentRoster.slice(0, 5);
+      return `
+  ${topbar('Grading', 'Upload Result')}
+  <div class="card">
+    <div class="grid grid-3">
+      <div class="form-row"><label>Select Subject</label><select>${subjects.filter(s => s.teacher.includes('Nusrat')).map(s => `<option>${s.code} — ${s.name}</option>`).join('')}</select></div>
+      <div class="form-row"><label>Semester</label><select><option>6th</option><option>5th</option></select></div>
+    </div>
+    <div class="section-title"><h3>Enter Marks — Grade Calculates Automatically</h3></div>
+    <div class="table-wrap"><table>
+      <tr><th>Roll</th><th>Student</th><th>Marks (/100)</th><th>Grade</th></tr>
+      ${students.map((s, i) => `<tr><td class="mono">${s.roll}</td><td>${s.name}</td>
+        <td><input type="number" min="0" max="100" placeholder="0-100" id="marks${i}" data-action="calcGrade" data-arg="${i}" style="width:90px; padding:7px 9px; border-radius:7px; border:1.5px solid var(--line);"></td>
+        <td><span class="badge pending" id="grade${i}">—</span></td>
+      </tr>`).join('')}
+    </table></div>
+    <button class="btn-primary" style="margin-top:16px; width:auto; padding-left:24px; padding-right:24px;" data-action="publishResults">Publish Results</button>
+  </div>`;
+    }
+
+    function manageAssignmentsView() {
+      return `
+  ${topbar('Coursework', 'Upload Assignment')}
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="section-title"><h3>Posted Assignments</h3></div>
+      <div class="table-wrap"><table><tr><th>Subject</th><th>Title</th><th>Due</th><th>Status</th></tr>
+        ${assignments.map(a => `<tr><td class="mono">${a.code}</td><td>${a.title}</td><td>${a.due}</td><td><span class="badge ${a.status === 'pending' ? 'pending' : 'graded'}">${a.status}</span></td></tr>`).join('')}
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="section-title"><h3>Create New Assignment</h3></div>
+      <div class="form-row"><label>Course</label><select id="newAssignSubj">${subjects.filter(s => s.teacher.includes('Nusrat')).map(s => `<option value="${s.code}">${s.code} — ${s.name}</option>`).join('')}</select></div>
+      <div class="form-row"><label>Title</label><input type="text" id="newAssignTitle" placeholder="e.g. Assignment 4 — Normalization"></div>
+      <div class="form-row"><label>Due Date</label><input type="date" id="newAssignDue"></div>
+      <div class="form-row"><label>Instructions</label><textarea placeholder="Describe the assignment..."></textarea></div>
+      <div class="form-row">
+        <label>Attach Reference File</label>
+        <input type="file" id="newAssignFile" style="display:none;">
+        <div class="upload-box" id="newAssignUploadBox" data-action="pickFile" data-arg="newAssignFile">Click to attach a file (demo)</div>
+      </div>
+      <button class="btn-primary" data-action="postAssignment">Post Assignment</button>
+    </div>
+  </div>`;
+    }
+
+    function postNoticeView() {
+      return `
+  ${topbar('Announcements', 'Notice Upload')}
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="section-title"><h3>Published Notices</h3></div>
+      ${notices.map(n => `<div class="notice-item"><h4>${n.title}</h4><p>${n.body}</p><div class="meta"><span>${n.date}</span></div></div>`).join('')}
+    </div>
+    <div class="card">
+      <div class="section-title"><h3>New Notice</h3></div>
+      <div class="form-row"><label>Title</label><input type="text" id="noticeTitle" placeholder="e.g. Class rescheduled"></div>
+      <div class="form-row"><label>Message</label><textarea id="noticeBody" placeholder="Write the notice..."></textarea></div>
+      <div class="form-row"><label>Audience</label><select><option>All students</option><option>Section 6A</option><option>Section 6B</option><option>Section 6C</option></select></div>
+      <div class="form-row">
+        <label>Attachment (PDF)</label>
+        <input type="file" id="noticeFile" style="display:none;">
+        <div class="upload-box" id="noticeUploadBox" data-action="pickFile" data-arg="noticeFile">Click to attach a PDF (demo)</div>
+      </div>
+      <button class="btn-primary" data-action="postNotice">Publish Notice</button>
+    </div>
+  </div>`;
+    }
+
+    function studentListView() {
+      return `
+  ${topbar('Roster', 'Student List')}
+  <div class="grid grid-4"><div class="card stat-card"><div class="label">Total Students</div><div class="value">${studentRoster.length}</div><div class="sub">Across ${myClasses.length} sections</div></div></div>
+  <div class="card" style="margin-top:18px;">
+    <div class="section-title"><h3>All Students</h3>
+      <input type="text" id="studentSearch" placeholder="Search by name or roll..." style="padding:8px 12px; border-radius:8px; border:1.5px solid var(--line); font-size:12.5px; width:220px;">
+    </div>
+    <div class="table-wrap"><table id="studentTable">
+      <tr><th>Roll</th><th>Name</th><th>Section</th><th>Attendance</th><th>CGPA</th><th>Contact</th></tr>
+      ${studentRoster.map(s => `<tr class="student-row" data-name="${s.name.toLowerCase()}" data-roll="${s.roll.toLowerCase()}">
+        <td class="mono">${s.roll}</td><td>${s.name}</td><td>${s.section}</td>
+        <td><span class="badge ${s.attendance >= 75 ? 'present' : 'absent'}">${s.attendance}%</span></td>
+        <td>${s.cgpa.toFixed(2)}</td><td style="font-size:12px; color:var(--muted);">${s.contact}</td>
+      </tr>`).join('')}
+    </table></div>
+  </div>`;
+    }
+
+    function messagesView() {
+      return `
+  ${topbar('Inbox', 'Messages')}
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="section-title"><h3>Inbox</h3><span class="see-all">${messages.filter(m => m.unread).length} unread</span></div>
+      ${messages.map((m, i) => `<div class="notice-item" style="cursor:pointer; border-left-color:${m.unread ? 'var(--gold)' : 'var(--line)'};" data-action="openMessage" data-arg="${i}">
+        <h4>${m.subject} ${m.unread ? '<span class="badge pending" style="margin-left:6px;">New</span>' : ''}</h4>
+        <p><strong>${m.from}</strong> · ${m.role}</p><p>${m.body}</p><div class="meta"><span>${m.time}</span></div>
+      </div>`).join('')}
+    </div>
+    <div class="card">
+      <div class="section-title"><h3>Send a Message</h3></div>
+      <div class="form-row"><label>To</label><select><option>All students — Section 6A</option><option>All students — Section 6B</option><option>All students — Section 6C</option><option>Department Office</option></select></div>
+      <div class="form-row"><label>Subject</label><input type="text" id="msgSubject" placeholder="e.g. Class rescheduled to 3 PM"></div>
+      <div class="form-row"><label>Message</label><textarea id="msgBody" placeholder="Write your message..."></textarea></div>
+      <button class="btn-primary" data-action="sendMessage">Send Message</button>
+    </div>
+  </div>`;
+    }
+
+    /* ================================================================
+       ADMIN VIEWS
+    ================================================================ */
+    function adminView(view) {
+      switch (view) {
+        case 'admindashboard': return adminDashboard();
+        case 'profile': return profileView(currentUser, "Admin Record");
+        case 'managestudents': return manageStudentsView();
+        case 'manageteachers': return manageTeachersView();
+        case 'managecourses': return manageCoursesView();
+        case 'managedepartments': return manageDepartmentsView();
+        case 'attendancecontrol': return attendanceControlView();
+        case 'resultmanagement': return resultManagementView();
+        case 'noticeboard': return postNoticeView();
+        case 'assignmentmanagement': return manageAssignmentsView();
+        case 'routinemanagement': return routineManagementView();
+        case 'usermanagement': return userManagementView();
+        case 'reports': return reportsView();
+        default: return adminDashboard();
+      }
+    }
+
+    function barChart(data, color) {
+      const max = Math.max(...data.map(d => d.value));
+      const w = 520, h = 180, bw = w / data.length - 16;
+      let bars = data.map((d, i) => {
+        const bh = Math.round((d.value / max) * 130);
+        const x = i * (w / data.length) + 8;
+        const y = 150 - bh;
+        return `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="6" fill="${color}"></rect>
+            <text x="${x + bw / 2}" y="168" font-size="10" fill="#64748B" text-anchor="middle">${d.label}</text>
+            <text x="${x + bw / 2}" y="${y - 6}" font-size="11" fill="#1A2233" text-anchor="middle" font-weight="600">${d.value}</text>`;
+      }).join('');
+      return `<svg viewBox="0 0 ${w} 180" xmlns="http://www.w3.org/2000/svg">${bars}</svg>`;
+    }
+
+    function adminDashboard() {
+      const totalStudents = departments.reduce((s, d) => s + d.students, 0);
+      const attendanceTrend = [{ label: 'Mon', value: 88 }, { label: 'Tue', value: 84 }, { label: 'Wed', value: 90 }, { label: 'Thu', value: 79 }, { label: 'Fri', value: 86 }];
+      const deptChart = departments.map(d => ({ label: d.name.split(' ').map(w => w[0]).join('').slice(0, 4), value: d.students }));
+      return `
+  ${topbar('System Overview', 'Dashboard')}
+  <div class="grid grid-4">
+    <div class="card stat-card"><div class="label">Students</div><div class="value">${totalStudents}</div><div class="sub">Across ${departments.length} departments</div></div>
+    <div class="card stat-card"><div class="label">Teachers</div><div class="value">${teacherDirectory.length}</div><div class="sub">Active faculty</div></div>
+    <div class="card stat-card"><div class="label">Departments</div><div class="value">${departments.length}</div><div class="sub">Academic units</div></div>
+    <div class="card stat-card"><div class="label">Courses</div><div class="value">${subjects.length}</div><div class="sub">Offered this semester</div></div>
+  </div>
+  <div class="grid grid-4" style="margin-top:18px;">
+    <div class="card stat-card"><div class="label">Results Pending</div><div class="value">${results.filter(r => r.status === 'pending').length}</div><div class="sub">Awaiting publish</div></div>
+    <div class="card stat-card"><div class="label">Assignments</div><div class="value">${assignments.length}</div><div class="sub">Posted this term</div></div>
+    <div class="card stat-card"><div class="label">Notices</div><div class="value">${notices.length}</div><div class="sub">Published</div></div>
+    <div class="card stat-card"><div class="label">Avg. Attendance</div><div class="value">85%</div><div class="sub">This week</div></div>
+  </div>
+  <div class="grid grid-2" style="margin-top:20px;">
+    <div class="card chart-card">
+      <div class="section-title"><h3>Students by Department</h3></div>
+      ${barChart(deptChart, '#B8862E')}
+    </div>
+    <div class="card chart-card">
+      <div class="section-title"><h3>Weekly Attendance Trend</h3></div>
+      ${barChart(attendanceTrend, '#2E4272')}
+    </div>
+  </div>`;
+    }
+
+    function simpleAddForm(fields, actionName) {
+      return `<div class="card" style="margin-top:18px;">
+    <div class="section-title"><h3>Add New</h3></div>
+    <div class="grid grid-3">
+      ${fields.map(f => `<div class="form-row"><label>${f.label}</label><input type="text" id="${f.id}" placeholder="${f.ph || ''}"></div>`).join('')}
+    </div>
+    <button class="btn-primary" style="width:auto; padding-left:24px; padding-right:24px;" data-action="${actionName}">Add</button>
+  </div>`;
+    }
+
+    let editingRow = null; // {table:'students'|'teachers'|'courses'|'departments', index:n}
+
+    function manageStudentsView() {
+      const canEdit = hasEditPermission('admin-managed');
+      return `
+  ${topbar('Records', 'Manage Students')}
+  <div class="card">
+    <div class="section-title"><h3>All Students (${studentRoster.length})</h3></div>
+    <div class="table-wrap"><table>
+      <tr><th>Roll</th><th>Name</th><th>Department</th><th>Section</th><th>Contact</th><th style="width:150px;"></th></tr>
+      ${studentRoster.map((s, i) => {
+        const editing = editingRow && editingRow.table === 'students' && editingRow.index === i;
+        if (editing) {
+          return `<tr>
+            <td class="mono">${s.roll}</td>
+            <td><input type="text" id="editName" value="${s.name}" style="width:130px; padding:6px 8px; border-radius:6px; border:1.5px solid var(--line);"></td>
+            <td><input type="text" id="editDept" value="${s.dept}" style="width:150px; padding:6px 8px; border-radius:6px; border:1.5px solid var(--line);"></td>
+            <td><input type="text" id="editSection" value="${s.section}" style="width:60px; padding:6px 8px; border-radius:6px; border:1.5px solid var(--line);"></td>
+            <td><input type="text" id="editContact" value="${s.contact}" style="width:150px; padding:6px 8px; border-radius:6px; border:1.5px solid var(--line);"></td>
+            <td><button class="btn-sm" data-action="saveEditStudent" data-arg="${i}">Save</button> <button class="btn-ghost" data-action="cancelEditRow">Cancel</button></td>
+          </tr>`;
+        }
+        return `<tr><td class="mono">${s.roll}</td><td>${s.name}</td><td>${s.dept}</td><td>${s.section}</td><td style="font-size:12px;">${s.contact}</td>
+        <td>${canEdit ? `<button class="btn-ghost" data-action="editStudentRow" data-arg="${i}">Edit</button> ` : ''}<button class="btn-ghost" data-action="removeStudent" data-arg="${i}">Remove</button></td></tr>`;
+      }).join('')}
+    </table></div>
+  </div>
+  ${simpleAddForm([{ id: 'newStudRoll', label: 'Roll', ph: 'CSE-22-050' }, { id: 'newStudName', label: 'Name', ph: 'Full name' }, { id: 'newStudSection', label: 'Section', ph: '6A' }], 'addStudent')}`;
+    }
+
+    function manageTeachersView() {
+      const canEdit = hasEditPermission('admin-managed');
+      return `
+  ${topbar('Records', 'Manage Teachers')}
+  <div class="card">
+    <div class="section-title"><h3>All Teachers (${teacherDirectory.length})</h3></div>
+    <div class="table-wrap"><table>
+      <tr><th>ID</th><th>Name</th><th>Department</th><th>Designation</th><th>Email</th><th style="width:150px;"></th></tr>
+      ${teacherDirectory.map((t, i) => {
+        const editing = editingRow && editingRow.table === 'teachers' && editingRow.index === i;
+        if (editing) {
+          return `<tr>
+            <td class="mono">${t.id}</td>
+            <td><input type="text" id="editName" value="${t.name}" style="width:130px; padding:6px 8px; border-radius:6px; border:1.5px solid var(--line);"></td>
+            <td><input type="text" id="editDept" value="${t.dept}" style="width:150px; padding:6px 8px; border-radius:6px; border:1.5px solid var(--line);"></td>
+            <td><input type="text" id="editDesignation" value="${t.designation}" style="width:130px; padding:6px 8px; border-radius:6px; border:1.5px solid var(--line);"></td>
+            <td><input type="text" id="editEmail" value="${t.email}" style="width:170px; padding:6px 8px; border-radius:6px; border:1.5px solid var(--line);"></td>
+            <td><button class="btn-sm" data-action="saveEditTeacher" data-arg="${i}">Save</button> <button class="btn-ghost" data-action="cancelEditRow">Cancel</button></td>
+          </tr>`;
+        }
+        return `<tr><td class="mono">${t.id}</td><td>${t.name}</td><td>${t.dept}</td><td>${t.designation}</td><td style="font-size:12px;">${t.email}</td>
+        <td>${canEdit ? `<button class="btn-ghost" data-action="editTeacherRow" data-arg="${i}">Edit</button> ` : ''}<button class="btn-ghost" data-action="removeTeacher" data-arg="${i}">Remove</button></td></tr>`;
+      }).join('')}
+    </table></div>
+  </div>
+  ${simpleAddForm([{ id: 'newTeachId', label: 'Teacher ID', ph: 'FAC-0088' }, { id: 'newTeachName', label: 'Name', ph: 'Full name' }, { id: 'newTeachDept', label: 'Department', ph: 'CSE' }], 'addTeacher')}`;
+    }
+
+    function manageCoursesView() {
+      const canEdit = hasEditPermission('admin-managed');
+      return `
+  ${topbar('Curriculum', 'Manage Courses')}
+  <div class="card">
+    <div class="section-title"><h3>All Courses (${subjects.length})</h3></div>
+    <div class="table-wrap"><table>
+      <tr><th>Code</th><th>Name</th><th>Credit</th><th>Department</th><th>Instructor</th><th style="width:130px;"></th></tr>
+      ${subjects.map((s, i) => {
+        const editing = editingRow && editingRow.table === 'courses' && editingRow.index === i;
+        if (editing) {
+          return `<tr>
+            <td class="mono">${s.code}</td>
+            <td><input type="text" id="editName" value="${s.name}" style="width:160px; padding:6px 8px; border-radius:6px; border:1.5px solid var(--line);"></td>
+            <td><input type="text" id="editCredit" value="${s.credit}" style="width:50px; padding:6px 8px; border-radius:6px; border:1.5px solid var(--line);"></td>
+            <td><input type="text" id="editDept" value="${s.dept}" style="width:150px; padding:6px 8px; border-radius:6px; border:1.5px solid var(--line);"></td>
+            <td><input type="text" id="editTeacher" value="${s.teacher}" style="width:150px; padding:6px 8px; border-radius:6px; border:1.5px solid var(--line);"></td>
+            <td><button class="btn-sm" data-action="saveEditCourse" data-arg="${i}">Save</button> <button class="btn-ghost" data-action="cancelEditRow">Cancel</button></td>
+          </tr>`;
+        }
+        return `<tr><td class="mono">${s.code}</td><td>${s.name}</td><td>${s.credit}</td><td>${s.dept}</td><td>${s.teacher}</td>
+        <td>${canEdit ? `<button class="btn-ghost" data-action="editCourseRow" data-arg="${i}">Edit</button>` : ''}</td></tr>`;
+      }).join('')}
+    </table></div>
+  </div>
+  ${simpleAddForm([{ id: 'newCourseCode', label: 'Course Code', ph: 'CSE-401' }, { id: 'newCourseName', label: 'Course Name', ph: 'Artificial Intelligence' }, { id: 'newCourseCredit', label: 'Credit', ph: '3' }], 'addCourse')}`;
+    }
+
+    function manageDepartmentsView() {
+      const canEdit = hasEditPermission('admin-managed');
+      return `
+  ${topbar('Faculties', 'Manage Departments')}
+  <div class="card">
+    <div class="section-title"><h3>All Departments (${departments.length})</h3></div>
+    <div class="table-wrap"><table>
+      <tr><th>Department</th><th>Head</th><th>Students</th><th style="width:130px;"></th></tr>
+      ${departments.map((d, i) => {
+        const editing = editingRow && editingRow.table === 'departments' && editingRow.index === i;
+        if (editing) {
+          return `<tr>
+            <td><input type="text" id="editName" value="${d.name}" style="width:200px; padding:6px 8px; border-radius:6px; border:1.5px solid var(--line);"></td>
+            <td><input type="text" id="editHead" value="${d.head}" style="width:160px; padding:6px 8px; border-radius:6px; border:1.5px solid var(--line);"></td>
+            <td><input type="text" id="editStudents" value="${d.students}" style="width:70px; padding:6px 8px; border-radius:6px; border:1.5px solid var(--line);"></td>
+            <td><button class="btn-sm" data-action="saveEditDepartment" data-arg="${i}">Save</button> <button class="btn-ghost" data-action="cancelEditRow">Cancel</button></td>
+          </tr>`;
+        }
+        return `<tr><td>${d.name}</td><td>${d.head}</td><td>${d.students}</td>
+        <td>${canEdit ? `<button class="btn-ghost" data-action="editDepartmentRow" data-arg="${i}">Edit</button>` : ''}</td></tr>`;
+      }).join('')}
+    </table></div>
+  </div>
+  ${simpleAddForm([{ id: 'newDeptName', label: 'Department Name', ph: 'e.g. Civil Engineering' }, { id: 'newDeptHead', label: 'Head of Dept.', ph: 'Dr. Name' }], 'addDepartment')}`;
+    }
+
+    function attendanceControlView() {
+      return `
+  ${topbar('Monitoring', 'Attendance Control')}
+  <div class="card">
+    <div class="section-title"><h3>Attendance by Course</h3></div>
+    <div class="table-wrap"><table>
+      <tr><th>Code</th><th>Teacher</th><th>Attendance %</th><th style="width:140px;">Progress</th><th></th></tr>
+      ${attendanceData.map(a => {
+        const pct = Math.round(a.present / a.total * 100);
+        return `<tr><td class="mono">${a.code}</td><td>${a.teacher}</td><td><span class="badge ${pct >= 75 ? 'present' : 'absent'}">${pct}%</span></td>
+        <td><div class="progress-track"><div class="progress-fill ${progressClass(pct)}" style="width:${pct}%;"></div></div></td>
+        <td>${pct < 75 ? `<button class="btn-ghost" data-action="sendReminder" data-arg="${a.code}">Send Reminder</button>` : ''}</td></tr>`;
+      }).join('')}
+    </table></div>
+  </div>`;
+    }
+
+    function resultManagementView() {
+      return `
+  ${topbar('Academics', 'Result Management')}
+  <div class="card">
+    <div class="section-title"><h3>Course Results</h3></div>
+    <div class="table-wrap"><table>
+      <tr><th>Code</th><th>Subject</th><th>Status</th><th></th></tr>
+      ${results.map((r, i) => `<tr><td class="mono">${r.code}</td><td>${r.name}</td><td><span class="badge ${r.status}">${r.status}</span></td>
+        <td>${r.status === 'pending' ? `<button class="btn-sm" data-action="approveResult" data-arg="${i}">Approve & Publish</button>` : '<span style="color:var(--muted); font-size:12px;">Published</span>'}</td></tr>`).join('')}
+    </table></div>
+  </div>`;
+    }
+
+    function manageAssignmentsAdmin() { return manageAssignmentsView(); }
+
+    function routineManagementView() {
+      return `
+  ${topbar('Scheduling', 'Routine Management')}
+  <div class="card"><div class="table-wrap"><table class="routine-table">
+    <tr><th>Time</th>${routine.days.map(d => `<th>${d}</th>`).join('')}</tr>
+    ${routine.slots.map((slot, i) => `<tr><td class="time">${slot}</td>${routine.days.map(d => {
+        const val = routine.grid[d][i];
+        return `<td class="${val === '—' ? 'empty' : 'subj'}" style="cursor:pointer;" data-action="editRoutineCell" data-arg="${d}-${i}">${val}</td>`;
+      }).join('')}</tr>`).join('')}
+  </table></div>
+  <div style="font-size:11.5px; color:var(--muted); margin-top:10px;">Click any cell to edit that slot (demo).</div>
+  </div>`;
+    }
+
+    function userManagementView() {
+      return `
+  ${topbar('Access Control', 'User Management')}
+  <div class="card">
+    <div class="section-title"><h3>All Accounts (${userAccounts.length})</h3></div>
+    <div class="table-wrap"><table>
+      <tr><th>ID</th><th>Name</th><th>Role</th><th>Status</th><th></th></tr>
+      ${userAccounts.map((u, i) => `<tr><td class="mono">${u.id}</td><td>${u.name}</td><td><span class="badge pending">${u.role}</span></td>
+        <td><span class="badge ${u.status === 'Active' ? 'present' : 'absent'}">${u.status}</span></td>
+        <td><button class="btn-ghost" data-action="toggleUserStatus" data-arg="${i}">${u.status === 'Active' ? 'Suspend' : 'Reactivate'}</button></td></tr>`).join('')}
+    </table></div>
+  </div>`;
+    }
+
+    function reportsView() {
+      return `
+  ${topbar('Insights', 'Reports')}
+  <div class="grid grid-3">
+    <div class="card"><h3 style="font-size:15px;">Attendance Report</h3><p style="font-size:12.5px; color:var(--muted); margin:8px 0 14px;">Weekly attendance summary across all departments.</p><button class="btn-primary" data-action="genReport" data-arg="attendance">Generate & Print</button></div>
+    <div class="card"><h3 style="font-size:15px;">Result Report</h3><p style="font-size:12.5px; color:var(--muted); margin:8px 0 14px;">Grade distribution for the current semester.</p><button class="btn-primary" data-action="genReport" data-arg="result">Generate & Print</button></div>
+    <div class="card"><h3 style="font-size:15px;">Enrollment Report</h3><p style="font-size:12.5px; color:var(--muted); margin:8px 0 14px;">Student headcount by department.</p><button class="btn-primary" data-action="genReport" data-arg="enrollment">Generate & Print</button></div>
+  </div>`;
+    }
+
+    /* ================================================================
+       ACTIONS (all interactivity routes through here — no inline handlers)
+    ================================================================ */
+    const actions = {
+      setRole: (el) => setRole(el.dataset.arg),
+      setRegRole: (el) => setRegRole(el.dataset.arg),
+      goRegister: (el) => goRegister(el.dataset.arg),
+      goLogin: () => goLogin(),
+      doLogin: () => doLogin(),
+      doRegister: () => doRegister(),
+      logout: () => logout(),
+      gotoView: (el) => renderView(el.dataset.arg),
+
+      quickSubmit: (el) => { const i = +el.dataset.arg; assignments[i].status = 'submitted'; showToast('Assignment uploaded successfully'); renderView('assignments'); },
+      submitAssignment: () => {
+        const subjEl = document.getElementById('assignSubj');
+        const titleEl = document.getElementById('assignTitle');
+        if (subjEl && titleEl) {
+          const subj = subjEl.value; const title = titleEl.value || 'Untitled Assignment';
+          assignments.unshift({ code: subj, title: title, due: '—', status: 'submitted' });
+        }
+        showToast('Assignment uploaded successfully');
+        renderView('assignments');
+      },
+      pickFile: (el) => {
+        const inputId = el.dataset.arg; const input = document.getElementById(inputId);
+        if (!input) return;
+        input.onchange = () => { if (input.files[0]) { el.textContent = '✓ ' + input.files[0].name; el.classList.add('has-file'); } };
+        input.click();
+      },
+      payDues: () => showToast('Redirecting to payment gateway (demo)'),
+      saveSettings: () => {
+        if (!hasEditPermission(currentUser.id)) { showToast("You don't have permission to edit this account"); return; }
+        const name = document.getElementById('setName').value.trim();
+        const email = document.getElementById('setEmail').value.trim();
+        const phone = document.getElementById('setPhone').value.trim();
+        const notif = document.getElementById('setNotif').value;
+        const p1 = document.getElementById('setPass1').value;
+        const p2 = document.getElementById('setPass2').value;
+        if (!name || !email) { showToast('Name and email cannot be empty'); return; }
+        if (p1 || p2) {
+          if (p1 !== p2) { showToast('Passwords do not match'); return; }
+        }
+        const oldId = currentUser.id;
+        currentUser.name = name; currentUser.email = email; currentUser.phone = phone;
+        notificationPref = notif;
+        syncUserRecord(oldId, currentUser);
+        showToast(p1 ? 'Settings and password updated' : 'Settings saved');
+        renderView('settings');
+      },
+      toggleProfileEdit: () => {
+        if (!hasEditPermission(currentUser.id)) { showToast("You don't have permission to edit this profile"); return; }
+        profileEditMode = true; renderView('profile');
+      },
+      cancelProfileEdit: () => { profileEditMode = false; renderView('profile'); },
+      saveProfile: () => {
+        if (!hasEditPermission(currentUser.id)) { showToast("You don't have permission to edit this profile"); return; }
+        const oldId = currentUser.id;
+        currentUser.name = document.getElementById('pfName').value.trim() || currentUser.name;
+        currentUser.email = document.getElementById('pfEmail').value.trim() || currentUser.email;
+        currentUser.phone = document.getElementById('pfPhone').value.trim() || currentUser.phone;
+        if (currentRole === 'student') {
+          currentUser.semester = document.getElementById('pfSemester').value.trim() || currentUser.semester;
+          currentUser.blood = document.getElementById('pfBlood').value.trim() || currentUser.blood;
+        } else {
+          currentUser.designation = document.getElementById('pfDesignation').value.trim() || currentUser.designation;
+          currentUser.office = document.getElementById('pfOffice').value.trim() || currentUser.office;
+        }
+        syncUserRecord(oldId, currentUser);
+        profileEditMode = false;
+        showToast('Profile updated');
+        renderView('profile');
+      },
+      downloadResult: () => {
+        const rows = results.map(r => `<tr><td>${r.code}</td><td>${r.name}</td><td>${r.marks ?? '—'}</td><td>${r.grade}</td><td>${r.gpa ?? '—'}</td></tr>`).join('');
+        printReport('Result Sheet — ' + studentUser.name, `<p><strong>Student:</strong> ${studentUser.name} (${studentUser.id})</p><table><tr><th>Code</th><th>Subject</th><th>Marks</th><th>Grade</th><th>GPA</th></tr>${rows}</table>`);
+        showToast('Opening printable result — use "Save as PDF" in the print dialog');
+      },
+      downloadNotice: (el) => { const n = notices[+el.dataset.arg]; downloadTextFile(n.attachment, n.title + '\n\n' + n.body); showToast('Attachment downloaded'); },
+
+      markPresent: (el) => setAttUI(+el.dataset.arg, 'present'),
+      markAbsent: (el) => setAttUI(+el.dataset.arg, 'absent'),
+      markLate: (el) => setAttUI(+el.dataset.arg, 'late'),
+      saveAttendance: () => showToast('Attendance saved for today'),
+      calcGrade: (el) => { const i = el.dataset.arg; const val = document.getElementById('marks' + i).value; const g = marksToGrade(val); document.getElementById('grade' + i).textContent = g.grade; },
+      publishResults: () => { showToast('Results submitted for review'); },
+      postAssignment: () => {
+        const subj = document.getElementById('newAssignSubj').value;
+        const title = document.getElementById('newAssignTitle').value || 'Untitled Assignment';
+        const due = document.getElementById('newAssignDue').value || '—';
+        assignments.unshift({ code: subj, title, teacher: teacherUser.name, due, status: 'pending' });
+        showToast('Assignment posted to students');
+        renderView('uploadassignment');
+      },
+      postNotice: () => {
+        const title = document.getElementById('noticeTitle').value || 'Untitled Notice';
+        const body = document.getElementById('noticeBody').value || '';
+        notices.unshift({ title, body, date: 'Just now', attachment: null });
+        showToast('Notice published to students');
+        renderView(currentRole === 'admin' ? 'noticeboard' : 'noticeupload');
+      },
+      openMessage: (el) => { const i = +el.dataset.arg; messages[i].unread = false; showToast('Opening message from ' + messages[i].from); renderView('messages'); },
+      sendMessage: () => { showToast('Message sent'); const s = document.getElementById('msgSubject'), b = document.getElementById('msgBody'); if (s) s.value = ''; if (b) b.value = ''; },
+
+      editStudentRow: (el) => { if (!hasEditPermission('admin-managed')) { showToast("You don't have permission to edit this record"); return; } editingRow = { table: 'students', index: +el.dataset.arg }; renderView('managestudents'); },
+      saveEditStudent: (el) => {
+        if (!hasEditPermission('admin-managed')) { showToast("You don't have permission to edit this record"); return; }
+        const i = +el.dataset.arg; const s = studentRoster[i];
+        s.name = document.getElementById('editName').value || s.name;
+        s.dept = document.getElementById('editDept').value || s.dept;
+        s.section = document.getElementById('editSection').value || s.section;
+        s.contact = document.getElementById('editContact').value || s.contact;
+        editingRow = null; showToast('Student record updated'); renderView('managestudents');
+      },
+      editTeacherRow: (el) => { if (!hasEditPermission('admin-managed')) { showToast("You don't have permission to edit this record"); return; } editingRow = { table: 'teachers', index: +el.dataset.arg }; renderView('manageteachers'); },
+      saveEditTeacher: (el) => {
+        if (!hasEditPermission('admin-managed')) { showToast("You don't have permission to edit this record"); return; }
+        const i = +el.dataset.arg; const t = teacherDirectory[i];
+        t.name = document.getElementById('editName').value || t.name;
+        t.dept = document.getElementById('editDept').value || t.dept;
+        t.designation = document.getElementById('editDesignation').value || t.designation;
+        t.email = document.getElementById('editEmail').value || t.email;
+        editingRow = null; showToast('Teacher record updated'); renderView('manageteachers');
+      },
+      editCourseRow: (el) => { if (!hasEditPermission('admin-managed')) { showToast("You don't have permission to edit this record"); return; } editingRow = { table: 'courses', index: +el.dataset.arg }; renderView('managecourses'); },
+      saveEditCourse: (el) => {
+        if (!hasEditPermission('admin-managed')) { showToast("You don't have permission to edit this record"); return; }
+        const i = +el.dataset.arg; const s = subjects[i];
+        s.name = document.getElementById('editName').value || s.name;
+        s.credit = document.getElementById('editCredit').value || s.credit;
+        s.dept = document.getElementById('editDept').value || s.dept;
+        s.teacher = document.getElementById('editTeacher').value || s.teacher;
+        editingRow = null; showToast('Course updated'); renderView('managecourses');
+      },
+      editDepartmentRow: (el) => { if (!hasEditPermission('admin-managed')) { showToast("You don't have permission to edit this record"); return; } editingRow = { table: 'departments', index: +el.dataset.arg }; renderView('managedepartments'); },
+      saveEditDepartment: (el) => {
+        if (!hasEditPermission('admin-managed')) { showToast("You don't have permission to edit this record"); return; }
+        const i = +el.dataset.arg; const d = departments[i];
+        d.name = document.getElementById('editName').value || d.name;
+        d.head = document.getElementById('editHead').value || d.head;
+        d.students = +document.getElementById('editStudents').value || d.students;
+        editingRow = null; showToast('Department updated'); renderView('managedepartments');
+      },
+      cancelEditRow: () => { const t = editingRow ? editingRow.table : null; editingRow = null; renderView(t === 'students' ? 'managestudents' : t === 'teachers' ? 'manageteachers' : t === 'courses' ? 'managecourses' : 'managedepartments'); },
+
+      addStudent: () => {
+        const roll = document.getElementById('newStudRoll').value, name = document.getElementById('newStudName').value, section = document.getElementById('newStudSection').value;
+        if (!roll || !name) { showToast('Please fill in roll and name'); return; }
+        studentRoster.push({ roll, name, dept: "Computer Science & Engineering", section: section || '—', attendance: 100, cgpa: 0, contact: '—' });
+        userAccounts.push({ id: roll, name, role: 'Student', status: 'Active' });
+        showToast('Student added'); renderView('managestudents');
+      },
+      removeStudent: (el) => { studentRoster.splice(+el.dataset.arg, 1); showToast('Student removed'); renderView('managestudents'); },
+      addTeacher: () => {
+        const id = document.getElementById('newTeachId').value, name = document.getElementById('newTeachName').value, dept = document.getElementById('newTeachDept').value;
+        if (!id || !name) { showToast('Please fill in ID and name'); return; }
+        teacherDirectory.push({ id, name, dept: dept || '—', designation: 'Lecturer', email: '—' });
+        userAccounts.push({ id, name, role: 'Teacher', status: 'Active' });
+        showToast('Teacher added'); renderView('manageteachers');
+      },
+      removeTeacher: (el) => { teacherDirectory.splice(+el.dataset.arg, 1); showToast('Teacher removed'); renderView('manageteachers'); },
+      addCourse: () => {
+        const code = document.getElementById('newCourseCode').value, name = document.getElementById('newCourseName').value, credit = document.getElementById('newCourseCredit').value;
+        if (!code || !name) { showToast('Please fill in code and name'); return; }
+        subjects.push({ code, name, credit: credit || 3, teacher: 'Unassigned', dept: 'Computer Science & Engineering' });
+        showToast('Course added'); renderView('managecourses');
+      },
+      addDepartment: () => {
+        const name = document.getElementById('newDeptName').value, head = document.getElementById('newDeptHead').value;
+        if (!name) { showToast('Please enter a department name'); return; }
+        departments.push({ name, head: head || 'Unassigned', students: 0 });
+        showToast('Department added'); renderView('managedepartments');
+      },
+      sendReminder: (el) => showToast('Reminder sent to students of ' + el.dataset.arg),
+      approveResult: (el) => { results[+el.dataset.arg].status = 'graded'; showToast('Result published to students'); renderView('resultmanagement'); },
+      editRoutineCell: (el) => showToast('Editing slot ' + el.dataset.arg + ' (demo)'),
+      toggleUserStatus: (el) => { const u = userAccounts[+el.dataset.arg]; u.status = u.status === 'Active' ? 'Suspended' : 'Active'; showToast(u.name + ' is now ' + u.status); renderView('usermanagement'); },
+      genReport: (el) => {
+        const type = el.dataset.arg;
+        if (type === 'attendance') {
+          const rows = attendanceData.map(a => `<tr><td>${a.code}</td><td>${a.teacher}</td><td>${Math.round(a.present / a.total * 100)}%</td></tr>`).join('');
+          printReport('Attendance Report', `<table><tr><th>Course</th><th>Teacher</th><th>Attendance</th></tr>${rows}</table>`);
+        } else if (type === 'result') {
+          const rows = results.map(r => `<tr><td>${r.code}</td><td>${r.name}</td><td>${r.grade}</td></tr>`).join('');
+          printReport('Result Report', `<table><tr><th>Course</th><th>Subject</th><th>Grade</th></tr>${rows}</table>`);
+        } else {
+          const rows = departments.map(d => `<tr><td>${d.name}</td><td>${d.students}</td></tr>`).join('');
+          printReport('Enrollment Report', `<table><tr><th>Department</th><th>Students</th></tr>${rows}</table>`);
+        }
+        showToast('Opening printable report — use "Save as PDF" in the print dialog');
+      },
+    };
+
+    function setAttUI(i, status) {
+      const map = { present: 'p', absent: 'a', late: 'l' };
+      ['p', 'a', 'l'].forEach(k => {
+        const btn = document.getElementById(k + i);
+        if (btn) btn.classList.toggle('on', k === map[status]);
+      });
+    }
+
+    /* ================================================================
+       GLOBAL EVENT DELEGATION (works for static AND dynamically rendered content)
+    ================================================================ */
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest('[data-action]');
+      if (!el) return;
+      const fn = actions[el.dataset.action];
+      if (fn) fn(el);
+    });
+
+    document.addEventListener('click', (e) => {
+      const navBtn = e.target.closest('.nav-item[data-view]');
+      if (navBtn) { renderView(navBtn.dataset.view); return; }
+      const bnBtn = e.target.closest('.bn-item[data-view]');
+      if (bnBtn) { renderView(bnBtn.dataset.view); return; }
+      if (e.target.id === 'logoutBtn') { logout(); }
+    });
+
+    document.addEventListener('input', (e) => {
+      if (e.target.id === 'studentSearch') {
+        const q = e.target.value.toLowerCase();
+        document.querySelectorAll('.student-row').forEach(row => {
+          const match = row.dataset.name.includes(q) || row.dataset.roll.includes(q);
+          row.style.display = match ? '' : 'none';
+        });
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        if (document.getElementById('loginPass') && document.activeElement && (document.activeElement.id === 'loginId' || document.activeElement.id === 'loginPass')) {
+          e.preventDefault(); doLogin();
+        }
+      }
+    });
+
+    /* ================================================================
+       INIT
+    ================================================================ */
+    renderAuth();
+  </script>
+</body>
+
+</html>
